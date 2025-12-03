@@ -1,25 +1,25 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Linkedin, 
-  Send, 
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Send,
   MessageCircle,
   Clock,
   Globe,
   CheckCircle,
   ArrowRight,
-  Briefcase
-} from 'lucide-react';
+  Briefcase,
+} from "lucide-react";
 
 const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -27,41 +27,43 @@ const ContactSection: React.FC = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
-      value: 'shivam_dev@outlook.com',
-      href: 'mailto:shivam_dev@outlook.com',
-      gradient: 'from-emerald-500 to-teal-600',
-      description: 'Drop me a line anytime'
+      label: "Email",
+      value: "shivam_dev@outlook.com",
+      href: "mailto:shivam_dev@outlook.com",
+      gradient: "from-emerald-500 to-teal-600",
+      description: "Drop me a line anytime",
     },
     {
       icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Connect with me',
-      href: 'https://www.linkedin.com/in/shivam-lin/',
-      gradient: 'from-indigo-500 to-purple-600',
-      description: 'Professional network'
+      label: "LinkedIn",
+      value: "Connect with me",
+      href: "https://www.linkedin.com/in/shivam-lin/",
+      gradient: "from-indigo-500 to-purple-600",
+      description: "Professional network",
     },
     {
       icon: Briefcase,
-      label: 'Upwork',
-      value: 'View my profile',
-      href: 'https://www.upwork.com/freelancers/~014b70fc60d26d6d0b',
-      gradient: 'from-orange-500 to-amber-600',
-      description: 'Freelance platform'
+      label: "Upwork",
+      value: "View my profile",
+      href: "https://www.upwork.com/freelancers/~014b70fc60d26d6d0b",
+      gradient: "from-orange-500 to-amber-600",
+      description: "Freelance platform",
     },
     {
       icon: MapPin,
-      label: 'Availability',
-      value: 'Remote Work Ready',
-      gradient: 'from-teal-500 to-emerald-600',
-      description: 'Open to opportunities'
-    }
+      label: "Availability",
+      value: "Remote Work Ready",
+      gradient: "from-teal-500 to-emerald-600",
+      description: "Open to opportunities",
+    },
   ];
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
@@ -70,17 +72,23 @@ const ContactSection: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("https://www.devcorebit.com/api/contact/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        "https://www.devcorebit.com/api/contact/submit",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            ...formData,
+            source: "Shivam",
+          }),
+        }
+      );
 
       if (response.ok) {
         setSubmitted(true);
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: "", email: "", subject: "", message: "" });
       } else {
         const errorData = await response.json().catch(() => ({}));
         console.error("Error response:", errorData);
@@ -95,11 +103,10 @@ const ContactSection: React.FC = () => {
     }
   };
 
-
   return (
     <section id="contact" className="py-20 relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800 dark:to-gray-900" />
-      
+
       {/* Decorative Elements */}
       <div className="absolute inset-0">
         <motion.div
@@ -110,7 +117,7 @@ const ContactSection: React.FC = () => {
           transition={{
             duration: 8,
             repeat: Infinity,
-            ease: "easeInOut"
+            ease: "easeInOut",
           }}
           className="absolute top-20 right-10 w-16 h-16 bg-gradient-to-br from-emerald-500/10 to-teal-500/10 rounded-2xl backdrop-blur-sm"
         />
@@ -123,7 +130,7 @@ const ContactSection: React.FC = () => {
             duration: 6,
             repeat: Infinity,
             ease: "easeInOut",
-            delay: 1
+            delay: 1,
           }}
           className="absolute bottom-40 left-10 w-12 h-12 bg-gradient-to-br from-green-500/10 to-blue-500/10 rounded-xl backdrop-blur-sm"
         />
@@ -138,10 +145,14 @@ const ContactSection: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 dark:text-white mb-4">
-            Let's <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 bg-clip-text text-transparent">Connect</span>
+            Let's{" "}
+            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 bg-clip-text text-transparent">
+              Connect
+            </span>
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Ready to build your next-gen app? I'd love to hear about your project and how I can help bring it to life. ☕ (virtually) on me!
+            Ready to build your next-gen app? I'd love to hear about your
+            project and how I can help bring it to life. ☕ (virtually) on me!
           </p>
         </motion.div>
 
@@ -159,8 +170,10 @@ const ContactSection: React.FC = () => {
                 Get In Touch
               </h3>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8">
-                I'm always open to discussing new opportunities, innovative projects, and potential collaborations. 
-                Whether you have a project in mind or just want to connect, I'd love to hear from you.
+                I'm always open to discussing new opportunities, innovative
+                projects, and potential collaborations. Whether you have a
+                project in mind or just want to connect, I'd love to hear from
+                you.
               </p>
             </div>
 
@@ -178,11 +191,19 @@ const ContactSection: React.FC = () => {
                   {item.href ? (
                     <a
                       href={item.href}
-                      target={item.href.startsWith('http') ? '_blank' : undefined}
-                      rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      target={
+                        item.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        item.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       className="flex items-center space-x-4 p-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl border border-white/20 dark:border-gray-700/30 shadow-lg hover:shadow-xl transition-all duration-300"
                     >
-                      <div className={`w-12 h-12 bg-gradient-to-br ${item.gradient} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                      <div
+                        className={`w-12 h-12 bg-gradient-to-br ${item.gradient} rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+                      >
                         <item.icon className="w-6 h-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -200,7 +221,9 @@ const ContactSection: React.FC = () => {
                     </a>
                   ) : (
                     <div className="flex items-center space-x-4 p-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-2xl border border-white/20 dark:border-gray-700/30 shadow-lg">
-                      <div className={`w-12 h-12 bg-gradient-to-br ${item.gradient} rounded-xl flex items-center justify-center`}>
+                      <div
+                        className={`w-12 h-12 bg-gradient-to-br ${item.gradient} rounded-xl flex items-center justify-center`}
+                      >
                         <item.icon className="w-6 h-6 text-white" />
                       </div>
                       <div className="flex-1">
@@ -230,13 +253,21 @@ const ContactSection: React.FC = () => {
             >
               <div className="text-center p-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-xl border border-white/20 dark:border-gray-700/30">
                 <Clock className="w-8 h-8 text-emerald-600 mx-auto mb-2" />
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">24h</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Response Time</div>
+                <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                  24h
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">
+                  Response Time
+                </div>
               </div>
               <div className="text-center p-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl rounded-xl border border-white/20 dark:border-gray-700/30">
                 <Globe className="w-8 h-8 text-teal-600 mx-auto mb-2" />
-                <div className="text-2xl font-bold text-gray-900 dark:text-white">Remote</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Work Ready</div>
+                <div className="text-2xl font-bold text-gray-900 dark:text-white">
+                  Remote
+                </div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">
+                  Work Ready
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -272,14 +303,18 @@ const ContactSection: React.FC = () => {
                     Message Sent Successfully!
                   </h4>
                   <p className="text-gray-600 dark:text-gray-400">
-                    Thank you for reaching out. I'll get back to you within 24 hours.
+                    Thank you for reaching out. I'll get back to you within 24
+                    hours.
                   </p>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                      <label
+                        htmlFor="name"
+                        className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                      >
                         Full Name
                       </label>
                       <input
@@ -294,7 +329,10 @@ const ContactSection: React.FC = () => {
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                      <label
+                        htmlFor="email"
+                        className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                      >
                         Email Address
                       </label>
                       <input
@@ -311,7 +349,10 @@ const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                    <label
+                      htmlFor="subject"
+                      className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                    >
                       Subject
                     </label>
                     <input
@@ -327,7 +368,10 @@ const ContactSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-gray-900 dark:text-white mb-2">
+                    <label
+                      htmlFor="message"
+                      className="block text-sm font-medium text-gray-900 dark:text-white mb-2"
+                    >
                       Message
                     </label>
                     <textarea
@@ -353,7 +397,11 @@ const ContactSection: React.FC = () => {
                       <>
                         <motion.div
                           animate={{ rotate: 360 }}
-                          transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+                          transition={{
+                            duration: 1,
+                            repeat: Infinity,
+                            ease: "linear",
+                          }}
                           className="w-5 h-5 border-2 border-white border-t-transparent rounded-full"
                         />
                         <span>Sending...</span>
